@@ -1,0 +1,244 @@
+[
+  {
+    "id": "6895962b1342e1f0a97e6908",
+    "name": {
+      "firstName": "Final",
+      "lastName": "Host"
+    },
+    "emailId": "guest@email.com",
+    "birthDate": "2000-08-12",
+    "country": "India",
+    "countryCode": "IN",
+    "currency": "INR",
+    "phoneNumber": {
+      "dialCode": "+91",
+      "fullNumber": "",
+      "number": ""
+    },
+    "role": "host",
+    "registeredAt": "2025-08-08T06:16:11.507Z"
+  },
+  {
+    "id": "6a809eecf55576fed2b3e5eb",
+    "name": {
+      "firstName": "Arnab",
+      "lastName": "Das"
+    },
+    "emailId": "arnab12@gmail.com",
+    "birthDate": "2003-03-16",
+    "country": "India",
+    "countryCode": "IN",
+    "currency": "INR",
+    "role": "host",
+    "registeredAt": "2026-08-15T17:16:28.318Z"
+  },
+  {
+    "id": "6a81d69dd486704b86c5721a",
+    "name": {
+      "firstName": "Sk Mirajul",
+      "lastName": "Islam"
+    },
+    "emailId": "skmirajulislam181@gmail.com",
+    "birthDate": "2005-06-13",
+    "country": "India",
+    "countryCode": "IN",
+    "currency": "INR",
+    "phoneNumber": {
+      "dialCode": "+91",
+      "number": "8240203182",
+      "fullNumber": "+91 8240203182"
+    },
+    "role": "host",
+    "registeredAt": "2026-08-16T15:26:21.430Z"
+  },
+  {
+    "id": "6a830c875adf3bcd42e1c6d3",
+    "name": {
+      "firstName": "rijia",
+      "lastName": "khatun"
+    },
+    "emailId": "rijiak41@gmail.com",
+    "birthDate": "1995-01-29",
+    "country": "India",
+    "countryCode": "IN",
+    "currency": "INR",
+    "phoneNumber": {
+      "dialCode": "+91",
+      "number": "9641812458",
+      "fullNumber": "+91 9641812458"
+    },
+    "role": "visitors",
+    "registeredAt": "2026-08-17T13:28:39.507Z"
+  },
+  {
+    "id": "6a835c3ae0632746240e1ef2",
+    "name": {
+      "firstName": "Sakira ",
+      "lastName": "banu "
+    },
+    "emailId": "sakirabanu@gmail.com",
+    "birthDate": "1999-09-12",
+    "country": "Bangladesh",
+    "countryCode": "BD",
+    "currency": "BDT",
+    "phoneNumber": {
+      "dialCode": "+880",
+      "number": "7384353499",
+      "fullNumber": "+880 7384353499"
+    },
+    "role": "visitors",
+    "registeredAt": "2026-08-17T19:08:42.831Z"
+  },
+  {
+    "id": "6a8360a07f1c1622697a4d21",
+    "name": {
+      "firstName": "monty ",
+      "lastName": "dalal"
+    },
+    "emailId": "montydalal12@gmail.com",
+    "birthDate": "2004-02-02",
+    "country": "Thailand",
+    "countryCode": "TH",
+    "currency": "THB",
+    "phoneNumber": {
+      "dialCode": "+66",
+      "number": "8240203182",
+      "fullNumber": "+66 8240203182"
+    },
+    "role": "visitors",
+    "registeredAt": "2026-08-17T19:27:28.867Z"
+  },
+  {
+    "id": "6a8c09790e918ba74fdd64cb",
+    "name": {
+      "firstName": "Md",
+      "lastName": "rahul"
+    },
+    "emailId": "danishm8560@gmail.com",
+    "birthDate": "2006-03-12",
+    "country": "India",
+    "countryCode": "IN",
+    "currency": "INR",
+    "phoneNumber": {
+      "dialCode": "+91",
+      "number": "7982981354",
+      "fullNumber": "+91 7982981354"
+    },
+    "role": "host",
+    "registeredAt": "2026-08-24T09:06:01.268Z"
+  },
+  {
+    "id": "6aa214fe8caf0e810a502905",
+    "name": {
+      "firstName": "àd",
+      "lastName": "ád"
+    },
+    "emailId": "admin1111@gmail.com",
+    "birthDate": "2014-06-10",
+    "country": "Vietnam",
+    "countryCode": "VN",
+    "currency": "VND",
+    "phoneNumber": {
+      "dialCode": "+84",
+      "number": "032997993",
+      "fullNumber": "+84 032997993"
+    },
+    "role": "host",
+    "registeredAt": "2026-09-10T02:25:02.910Z"
+  },
+  {
+    "id": "6aa4ea7fe2946d9d8c95a3fb",
+    "name": {
+      "firstName": "Anubhav",
+      "lastName": "Agarwal"
+    },
+    "emailId": "anubhav.agwl@gmail.com",
+    "birthDate": "1995-02-12",
+    "country": "India",
+    "countryCode": "IN",
+    "currency": "INR",
+    "phoneNumber": {
+      "dialCode": "+91",
+      "number": "09619058392",
+      "fullNumber": "+91 09619058392"
+    },
+    "role": "host",
+    "registeredAt": "2026-09-12T06:00:31.319Z"
+  },
+  {
+    "id": "6ab469a426381e6438d78959",
+    "name": {
+      "firstName": "david",
+      "lastName": "james"
+    },
+    "emailId": "david@gmail.com",
+    "birthDate": "1999-08-24",
+    "country": "United States",
+    "countryCode": "US",
+    "currency": "USD",
+    "phoneNumber": {
+      "dialCode": "+1",
+      "number": "1234567894",
+      "fullNumber": "+1 1234567894"
+    },
+    "role": "visitors",
+    "registeredAt": "2026-09-24T00:07:00.434Z"
+  },
+  {
+    "id": "6aecb78a38318274dd1ad344",
+    "name": {
+      "firstName": "Matthew",
+      "lastName": "Herren"
+    },
+    "emailId": "maeffewinch@icloud.com",
+    "birthDate": "1983-08-01",
+    "country": "Switzerland",
+    "countryCode": "CH",
+    "currency": "CHF",
+    "phoneNumber": {
+      "dialCode": "+41",
+      "number": "762405662",
+      "fullNumber": "+41 762405662"
+    },
+    "role": "host",
+    "registeredAt": "2026-11-05T17:06:18.710Z"
+  },
+  {
+    "id": "6afaa883cefd7dc434309d50",
+    "name": {
+      "firstName": "Darshan",
+      "lastName": "Nyahalde"
+    },
+    "emailId": "nyahaldedarshan0312@gmail.com",
+    "birthDate": "2012-11-13",
+    "country": "India",
+    "countryCode": "IN",
+    "currency": "INR",
+    "phoneNumber": {
+      "dialCode": "+91",
+      "number": "9373024055",
+      "fullNumber": "+91 9373024055"
+    },
+    "role": "visitors",
+    "registeredAt": "2026-11-16T06:53:55.506Z"
+  },
+  {
+    "id": "6b08fe1582666cc3ae10fb2d",
+    "name": {
+      "firstName": "Arnab",
+      "lastName": "Das"
+    },
+    "emailId": "arnabjava12@gmail.com",
+    "birthDate": "2000-01-01",
+    "country": "India",
+    "countryCode": "IN",
+    "currency": "INR",
+    "phoneNumber": {
+      "dialCode": "+91",
+      "number": "",
+      "fullNumber": "+91"
+    },
+    "role": "visitors",
+    "registeredAt": "2026-11-27T03:50:45.432Z"
+  }
+]

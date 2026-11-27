@@ -407,11 +407,14 @@ const Navbar = () => {
                         <>
                           <DropdownMenuItem
                             className="font-medium"
-                            onClick={() => setPopup(true)}
+                            onClick={() => navigate("/register")}
                           >
                             Sign up
                           </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => setPopup(true)}>
+                          <DropdownMenuItem
+                            className="font-medium"
+                            onClick={() => navigate("/login")}
+                          >
                             Login
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />

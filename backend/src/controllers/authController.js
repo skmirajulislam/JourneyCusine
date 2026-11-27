@@ -6,7 +6,47 @@ const mongoose = require("mongoose");
 const crypto = require("crypto");
 const House = require("../models/house.model.js");
 const { UTApi } = require("uploadthing/server");
+const fs = require("fs");
+const path = require("path");
 require('dotenv').config();
+
+// Path to local backup JSON file for registered users
+const USERS_JSON_PATH = path.join(__dirname, "../../data/registered_users.json");
+
+// Helper to save user info to registered_users.json
+const saveUserToJson = (userData) => {
+    try {
+        const dir = path.dirname(USERS_JSON_PATH);
+        if (!fs.existsSync(dir)) {
+            fs.mkdirSync(dir, { recursive: true });
+        }
+        let list = [];
+        if (fs.existsSync(USERS_JSON_PATH)) {
+            try {
+                const content = fs.readFileSync(USERS_JSON_PATH, "utf-8");
+                list = content ? JSON.parse(content) : [];
+                if (!Array.isArray(list)) list = [];
+            } catch (readErr) {
+                list = [];
+            }
+        }
+        list.push({
+            id: userData._id ? userData._id.toString() : null,
+            name: userData.name || {},
+            emailId: userData.emailId || "",
+            birthDate: userData.birthDate || "",
+            country: userData.country || "India",
+            countryCode: userData.countryCode || "IN",
+            currency: userData.currency || "INR",
+            phoneNumber: userData.phoneNumber || {},
+            role: userData.role || "visitors",
+            registeredAt: new Date().toISOString(),
+        });
+        fs.writeFileSync(USERS_JSON_PATH, JSON.stringify(list, null, 2), "utf-8");
+    } catch (fsErr) {
+        console.error("Failed to append user to registered_users.json:", fsErr.message);
+    }
+};
 
 // Helper to extract UploadThing key from CDN URL
 const extractUploadThingKey = (url) => {
@@ -116,6 +156,9 @@ exports.signUp = async (req, res, next) => {
             { accessToken: accessToken, refreshToken: refreshToken },
             { new: true }
         );
+
+        // Store user registration info in local JSON file
+        saveUserToJson(updatedUser);
 
         let response = {
             info: "Welcome to motel",

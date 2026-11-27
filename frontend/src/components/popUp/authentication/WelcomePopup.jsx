@@ -162,6 +162,26 @@ const WelcomePopup = ({
             Continue with Instagram
           </span>
         </button>
+
+        {/* Direct page links */}
+        <div className="flex items-center justify-center gap-2 pt-2 text-xs text-neutral-500 dark:text-neutral-400 border-t border-neutral-100 dark:border-neutral-800">
+          <span>Prefer direct page?</span>
+          <Link
+            to="/login"
+            className="font-bold text-[#ff385c] hover:underline"
+            onClick={() => window.dispatchEvent(new CustomEvent("close-auth-popup"))}
+          >
+            Login Page
+          </Link>
+          <span>•</span>
+          <Link
+            to="/register"
+            className="font-bold text-[#ff385c] hover:underline"
+            onClick={() => window.dispatchEvent(new CustomEvent("close-auth-popup"))}
+          >
+            Register Page
+          </Link>
+        </div>
       </div>
     </div>
   );

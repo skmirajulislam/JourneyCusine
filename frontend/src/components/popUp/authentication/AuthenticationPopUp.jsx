@@ -54,6 +54,12 @@ const AuthenticationPopUp = ({ popup, setPopup }) => {
     }
   }, [popup]);
 
+  useEffect(() => {
+    const handleCloseEvent = () => handleClose();
+    window.addEventListener("close-auth-popup", handleCloseEvent);
+    return () => window.removeEventListener("close-auth-popup", handleCloseEvent);
+  }, []);
+
   const titleText = defaultPopup
     ? "Log in or sign up"
     : showForgotPasswordPopup

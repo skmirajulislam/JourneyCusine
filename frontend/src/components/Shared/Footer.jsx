@@ -117,7 +117,7 @@ const Footer = () => {
             <motion.a
               whileHover={{ scale: 1.15 }}
               whileTap={{ scale: 0.95 }}
-              href="https://www.linkedin.com/in/sk-mirajul-islam-876438261/"
+              href="https://www.linkedin.com/in/arnab-das-42204b265/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"

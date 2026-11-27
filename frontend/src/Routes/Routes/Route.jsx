@@ -76,6 +76,8 @@ const Description = lazy(() =>
 const Terms = lazy(() => import("../../Pages/Terms"));
 const Privacy = lazy(() => import("../../Pages/Privacy"));
 const NotFound = lazy(() => import("../../Pages/NotFound"));
+const Login = lazy(() => import("../../Pages/Login"));
+const Register = lazy(() => import("../../Pages/Register"));
 
 const router = createBrowserRouter([
   {
@@ -307,6 +309,34 @@ const router = createBrowserRouter([
             }
           >
             <PaymentConfirmed />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/login",
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center w-full h-[60dvh]">
+                <FadeLoader color="#000" />
+              </div>
+            }
+          >
+            <Login />
+          </Suspense>
+        ),
+      },
+      {
+        path: "/register",
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex justify-center items-center w-full h-[60dvh]">
+                <FadeLoader color="#000" />
+              </div>
+            }
+          >
+            <Register />
           </Suspense>
         ),
       },
