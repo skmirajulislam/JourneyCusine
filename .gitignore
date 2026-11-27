@@ -16,6 +16,12 @@ dist-ssr
 .env.development
 .env.production
 
+# Backend data directory (user backups, local JSON data)
+backend/data/
+backend/data/*
+*.json.bak
+JourneyCuisine_AI_Exposure_and_Vulnerability_Report.pdf
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
