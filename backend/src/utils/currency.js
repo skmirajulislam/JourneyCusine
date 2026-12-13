@@ -7,6 +7,29 @@
 let pairRatesCache = {};
 const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
 
+// Second host, tried only when Frankfurter fails. Same JSON shape as Frankfurter v1
+// ({ base, date, rates: { CODE: rate } }), ECB reference rates.
+const FALLBACK_RATES_URL = "https://allratestoday.com/api/compat/frankfurter/latest";
+
+async function fetchFallbackRates(base, to) {
+  const params = new URLSearchParams({ from: base });
+  if (to) params.set("to", to);
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(`${FALLBACK_RATES_URL}?${params}`, { signal: controller.signal });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return data && typeof data.rates === "object" ? data.rates : null;
+  } catch (err) {
+    console.warn("Fallback rates fetch warning:", base, to, err?.message);
+    return null;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 /**
  * Fetch direct cross-currency rate between any two currencies from Frankfurter API
  * When fromCurrency === toCurrency, instantly returns 1.0 (No conversion applied).
@@ -48,6 +71,14 @@ async function fetchPairRate(fromCurrency = "INR", toCurrency = "INR", force = f
     }
   } catch (err) {
     console.warn("Frankfurter pair rate fetch warning:", from, to, err?.message);
+  }
+
+  if (!pairRatesCache[pairKey]) {
+    const fallback = await fetchFallbackRates(from, to);
+    if (fallback && typeof fallback[to] === "number") {
+      pairRatesCache[pairKey] = fallback[to];
+      pairRatesCache[reverseKey] = 1 / fallback[to];
+    }
   }
 
   return pairRatesCache[pairKey] || 1.0;
@@ -95,6 +126,20 @@ async function fetchLiveRatesForBase(baseCurrency = "INR", force = false) {
     }
   } catch (err) {
     console.warn("Frankfurter bulk rates fetch warning:", base, err?.message);
+  }
+
+  const fallback = await fetchFallbackRates(base);
+  if (fallback) {
+    const directRates = { [base]: 1.0 };
+    Object.entries(fallback).forEach(([quote, rate]) => {
+      if (typeof rate !== "number") return;
+      directRates[quote] = rate;
+      pairRatesCache[`${base}_${quote}`] = rate;
+      pairRatesCache[`${quote}_${base}`] = 1 / rate;
+    });
+    if (Object.keys(directRates).length > 1) {
+      return directRates;
+    }
   }
 
   return { [base]: 1.0 };
